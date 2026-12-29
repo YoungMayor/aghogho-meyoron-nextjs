@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MayR-Labs/deployer-go/main/schema/deployer.schema.json",
+  "version": 1,
+  "default": "01MB14XQQNT7DQBW6CNDN9ZYTV",
+  "configurations": {
+    "01MB14XQQNT7DQBW6CNDN9ZYTV": {
+      "name": "production",
+      "platform": "netlify",
+      "netlify": {
+        "team": "youngmayor",
+        "site": {
+          "id": "e034bb2d-4d0a-486f-a3a4-9522516b7abf",
+          "name": "youngmayor-aghogho-meyoron-nextjs"
+        },
+        "build": {
+          "netlifyBuild": true,
+          "publishDir": ".next"
+        },
+        "deploy": {
+          "production": "auto",
+          "productionBranch": "main"
+        }
+      }
+    }
+  }
+}

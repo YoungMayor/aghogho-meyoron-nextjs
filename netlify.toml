@@ -1,0 +1,9 @@
+# Netlify build settings, used by `deployer deploy` (netlify-cli) and by Netlify itself.
+# Next.js: https://docs.netlify.com/frameworks/next-js/overview/
+
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
