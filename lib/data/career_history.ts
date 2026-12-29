@@ -3,6 +3,58 @@ import { techIcons } from './icons';
 
 export const careerItems: CareerItem[] = [
   {
+    slug: 'schoolville',
+    company_name: 'Schoolville',
+    role: 'Software Engineer',
+    start_date: '2026-03-01',
+    end_date: null,
+    description:
+      'Schoolville builds learning, exam and business platforms. Smart Signage is one of its companies.',
+    location: 'Nigeria',
+    duties: [
+      'Built the Learn360 API and contribute to its web app for learners, teachers and admins.',
+      'Built the Electra operations dashboard and Sendr, an internal bulk SMS platform.',
+      'Contributed exam modes, the admin side and messaging to the Score360 API.',
+      'As CTO of Smart Signage, lead development of CSAMP, Delta State’s signage permit, billing and enforcement platform.',
+      'Integrated online payments, bank transfers and payment splits across permits and invoices.',
+      'Built the React Native app that lets owners pay bills, apply for permits and scan QR tags.',
+    ],
+    roles: [
+      {
+        role: 'Software Engineer',
+        company_name: 'Schoolville',
+        highlights: [
+          'Built the Learn360 API and the Electra dashboard.',
+          'Contribute to the Learn360 web app and the Score360 API.',
+        ],
+        technologies: [
+          techIcons.Laravel,
+          techIcons.Livewire,
+          techIcons.NextJS,
+          techIcons.React,
+          techIcons.TypeScript,
+        ],
+      },
+      {
+        role: 'Chief Technology Officer',
+        company_name: 'Smart Signage, a Schoolville company',
+        highlights: [
+          'Lead development of CSAMP, Delta State’s signage platform.',
+          'Built its payments, and the mobile app for signage owners.',
+        ],
+        technologies: [
+          techIcons.Laravel,
+          techIcons.Livewire,
+          techIcons.MySQL,
+          techIcons.ReactNative,
+          techIcons.Expo,
+        ],
+      },
+    ],
+    show: true,
+    priority: 0,
+  },
+  {
     slug: 'glover',
     company_name: 'Glover Techstars',
     role: 'Senior Backend Developer',
@@ -23,6 +75,11 @@ export const careerItems: CareerItem[] = [
       'Optimised and upgraded the bill payment infrastructure for better reliability.',
       'Worked on implementing cross-country KYC processes to support international user onboarding.',
       'Contributed to authentication upgrades and platform-wide security improvements.',
+    ],
+    highlights: [
+      'Took a live fintech platform from Laravel 7 to 12 with no downtime.',
+      'Built gift card validation with OCR and AES-256 encryption to reduce fraud.',
+      'Built the rewards engine and anomaly detection for logins.',
     ],
     roles: [
       {
@@ -54,6 +111,7 @@ export const careerItems: CareerItem[] = [
       'Refactored and enhanced legacy codebase for better maintainability and scalability.',
       'Contributed to the development of an internal admin dashboard for operational efficiency.',
     ],
+    highlights: ['Improved backend throughput and refactored the legacy codebase.'],
     roles: [
       {
         role: 'Senior Backend Developer',
@@ -85,6 +143,7 @@ export const careerItems: CareerItem[] = [
       'Developed a total of two 2 web solutions to client companies in my one month contract period',
       "Worked remotely with 2 existing staffs to optimize 2 existing web based projects using the company's in-house framework",
     ],
+    highlights: ['Three-month contract. Delivered two web projects for clients.'],
     roles: [
       {
         role: 'Remote Software Engineer',
@@ -153,6 +212,7 @@ export const careerItems: CareerItem[] = [
       'Attained certificate of Grand Team Player by working ceaselessly and peacefully with a team of 14 developers in fields of Web Development and Mobile App Development',
       'Worked in a team of 2 to build the Staff Management Console, Company Academy Student Tracking Panel, and Staff Task Allocation Panel of the company',
     ],
+    highlights: ['Built a fund management platform in a team of two.'],
     roles: [
       {
         role: 'Intern Backend Engineer',

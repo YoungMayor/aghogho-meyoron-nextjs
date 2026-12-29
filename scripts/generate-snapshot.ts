@@ -1,4 +1,4 @@
-import { getCompleteProfileData } from '@/lib/utils/profile-data';
+import { publicData } from '@/lib/utils/public-data';
 import { serializeToXML } from '@/lib/utils/serializers';
 import fs from 'fs/promises';
 import path from 'path';
@@ -7,7 +7,7 @@ import yaml from 'js-yaml';
 async function generateSnapshot() {
   try {
     console.log('Generating profile snapshots...');
-    const data = getCompleteProfileData();
+    const data = publicData.profile;
     const now = new Date();
     const timestamp = now.toISOString();
 

@@ -18,9 +18,14 @@ export interface CareerItem extends HasVisibility {
   end_date: string | null;
   description: string;
   location: string;
+  /** Everything I did there */
   duties: string[];
+  /** The two or three lines shown on the page */
+  highlights?: string[];
   roles?: {
     role: string;
+    company_name?: string;
+    highlights?: string[];
     technologies: Icon[];
   }[];
 }

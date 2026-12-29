@@ -4,6 +4,7 @@ import { cloudinaryImage } from '@/lib/utils/helpers';
 import { segments, stackRoles } from '../constants';
 
 // Add learnbits and https://resume.mayrlabs.com
+// Hidden: these demos lived on mayrlabs.com and no longer load. Set `show` back to true when one is live again.
 export const personalWebApps: Project[] = [
   {
     slug: 'learnbits',
@@ -32,7 +33,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://learnbits.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('learnbits')],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -63,7 +64,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://contentforge.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('content-forge-dashboard')],
-    show: true,
+    show: false,
     priority: 0,
     is_featured: true,
   },
@@ -96,7 +97,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://learnflow.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('learnflow-ai')],
-    show: true,
+    show: false,
     priority: 0,
     is_featured: true,
   },
@@ -128,7 +129,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://lexai.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('lexai-landing-page')],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -159,7 +160,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://prepai.mayrlabs.com/get-started',
     repo_link: null,
     images: [cloudinaryImage.project('prepai-landing-page')],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -190,7 +191,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://quizwise.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('quiz-wise-getting-started')],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -220,7 +221,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://arcade.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('fun-arcade-games-preview')],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -254,7 +255,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://resumes.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('resume-ready-landing-page')],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -287,7 +288,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://shellbase.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('shellbase-homepage')],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -349,7 +350,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://ijokes.mayrlabs.com',
     repo_link: null,
     images: [],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -379,7 +380,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://calcplay.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('calcplay-homepage')],
-    show: true,
+    show: false,
     priority: 0,
   },
   {
@@ -410,34 +411,7 @@ export const personalWebApps: Project[] = [
     demo_link: 'https://wwtbam.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('wwtbam-game-screen-1')],
-    show: true,
+    show: false,
     priority: 0,
-  },
-  {
-    slug: 'portfolio-mcp-server',
-    name: 'Portfolio MCP Server',
-    description:
-      "A Model Context Protocol (MCP) implementation that makes this portfolio AI-ready. It exposes a set of tools that allow AI agents to query professional data, career history, and even send contact messages directly via the portfolio's infrastructure.",
-    features: [
-      'MCP SSE Transport: Seamless integration with AI tools like Claude and Cursor.',
-      'Real-time Data Access: Direct access to projects, career history, and profile data.',
-      'AI Messaging Tool: Allows agents to send contact messages via Telegram/MongoDB.',
-      'JSON-RPC 2.0: Industry-standard protocol for robust AI-agent communication.',
-    ],
-    icons: [
-      techIcons.TypeScript,
-      techIcons.NextJS,
-      techIcons.GenKit,
-      techIcons.API,
-      techIcons.JSON,
-    ],
-    segment: [segments.ai, segments.devtools],
-    stack_role: [stackRoles.fullstack, stackRoles.creator],
-    demo_link: '/mcp',
-    repo_link: null,
-    images: [],
-    show: true,
-    priority: 10,
-    is_featured: true,
   },
 ];

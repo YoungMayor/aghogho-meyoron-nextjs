@@ -1,13 +1,9 @@
-import { createEnv } from '@t3-oss/env-nextjs';
-import { netlify } from '@t3-oss/env-nextjs/presets-zod';
 import { z } from 'zod';
 
-export const clientEnv = createEnv({
-  client: {
-    NEXT_PUBLIC_APP_URL: z.url(),
-  },
-  extends: [netlify()],
-  experimental__runtimeEnv: {
-    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
-  },
-});
+/** The site's own address, for the sitemap, link previews and the JSON files. Netlify sets `URL`. */
+export const clientEnv = z
+  .object({ NEXT_PUBLIC_APP_URL: z.url().transform((url) => url.replace(/\/$/, '')) })
+  .parse({
+    NEXT_PUBLIC_APP_URL:
+      process.env.NEXT_PUBLIC_APP_URL || process.env.URL || 'http://localhost:3000',
+  });

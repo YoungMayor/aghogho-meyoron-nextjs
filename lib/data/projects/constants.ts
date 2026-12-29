@@ -17,6 +17,9 @@ export const segments = {
   gaming: 'Entertainment & Gaming',
   media: 'Streaming & Media',
   portfolio: 'Client Portfolio',
+  mobile: 'Mobile App',
+  public: 'Public Sector',
+  automotive: 'Automotive',
 } as const;
 
 export type ProjectSegment = (typeof segments)[keyof typeof segments];

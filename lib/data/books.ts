@@ -19,7 +19,7 @@ export const books: Book[] = [
     ],
     tags: ['Mindset', 'Career', 'Learning', 'Software Development'],
     category: 'Tech',
-    cover_image: cloudinaryImage.book('from-tutorial-hell-to-real-projects/cover.png'),
+    cover_image: '/images/book.webp',
     screenshots: [
       {
         url: cloudinaryImage.book('from-tutorial-hell-to-real-projects/preface'),

@@ -7,6 +7,7 @@ export const jsPackages: Project[] = [
   {
     slug: 'mayrlabs-genesis',
     name: '@mayrlabs/genesis',
+    tagline: 'Sets up linting, formatting and tests for a new project',
     description:
       'Interactive CLI to fast-track your project setup. Spin up a production-ready environment in seconds without manually copying configuration files.',
     features: [
@@ -32,6 +33,7 @@ export const jsPackages: Project[] = [
   {
     slug: 'mayrlabs-prunejs',
     name: '@mayrlabs/prunejs',
+    tagline: 'Finds and removes unused JavaScript and TypeScript',
     description:
       'A powerful, configurable CLI tool designed to keep your JavaScript and TypeScript projects clean and maintainable. It scans your codebase to detect unused files, functions, classes, and exports, and can automatically remove them for you.',
     features: [
@@ -60,6 +62,7 @@ export const jsPackages: Project[] = [
   {
     slug: 'mayrlabs-debugger',
     name: '@mayrlabs/debugger',
+    tagline: 'Structured, colour-coded logs that stay in development',
     description:
       'A lightweight, environment-aware debugging utility for TypeScript applications. It provides structured logging with timestamps, log levels, color-coded output (in supported environments), and execution timing capabilities.',
     features: [
@@ -87,6 +90,7 @@ export const jsPackages: Project[] = [
   {
     slug: 'mayrlabs-telegram-service',
     name: '@mayrlabs/telegram-service',
+    tagline: 'Telegram notifications from any Node.js app',
     description:
       'A powerful, abstract Telegram bot service wrapper for MayR Labs applications. This package simplifies the creation of Telegram notification services by handling bot creation, error handling, and message dispatching.',
     features: [
@@ -114,6 +118,7 @@ export const jsPackages: Project[] = [
   {
     slug: 'mayrlabs-web-icon',
     name: '@mayrlabs/web-icon',
+    tagline: 'Dev Icons and Simple Icons for React, Vue and Next.js. The logos on this page use it',
     description:
       'A framework-agnostic icon package for React, Vue, and Next.js, supporting Simple Icons, Dev Icons, Local, and Remote icons.',
     features: [
@@ -141,6 +146,7 @@ export const jsPackages: Project[] = [
   {
     slug: 'js-pkg-base64',
     name: '@youngmayor/base64',
+    tagline: 'Small Base64 encoder and decoder',
     description:
       'A lightweight and efficient utility package for Base64 encoding and decoding operations.',
     features: [

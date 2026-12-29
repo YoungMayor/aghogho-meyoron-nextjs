@@ -1,8 +1,11 @@
 export interface Icon {
-  type: 'dev' | 'simple';
+  /** devicon, simpleicons.org, or a file in /public */
+  type: 'dev' | 'simple' | 'local';
   value: string;
   label: string;
   slug?: string;
+  /** A black or very dark logo, lightened in dark mode */
+  mono?: boolean;
 }
 
 export interface HasVisibility {

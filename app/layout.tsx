@@ -1,84 +1,77 @@
-import type { Metadata } from 'next';
-import './globals.css';
-
-import Footer from '@/components/layout/Footer';
-import Header from '@/components/layout/Header';
-import PWAProvider from '@/components/providers/PWAProvider';
-import { ThemeProvider } from 'next-themes';
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { SeasonEffects } from '@/components/season';
+import { SiteFooter } from '@/components/site-footer';
+import { SiteHeader } from '@/components/site-header';
+import { profile } from '@/lib/data/profile';
 import { clientEnv } from '@/lib/env/client';
+import { seasonScript } from '@/lib/season';
+import './globals.css';
+import './seasons.css';
+
+const hanken = localFont({
+  src: './fonts/hanken-grotesk.woff2',
+  weight: '400 800',
+  variable: '--font-hanken',
+  display: 'swap',
+});
+
+const title = `${profile.name}, software engineer`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(clientEnv.NEXT_PUBLIC_APP_URL),
-  title: {
-    default: 'Aghogho Meyoron | Software Engineer',
-    template: '%s | Aghogho Meyoron',
-  },
-  description:
-    'Portfolio of Aghogho Meyoron, a seasoned full-stack software engineer specializing in Laravel, Next.js, React, and modern web development.',
+  title: { default: title, template: `%s | ${profile.name}` },
+  description: profile.notes.tagline,
   keywords: [
-    'Software Engineer',
-    'Full-Stack Developer',
-    'Laravel',
-    'Next.js',
-    'React',
-    'TypeScript',
-    'Web Development',
-    'Mobile Development',
-    'Meyoron Aghogho',
     'Aghogho Meyoron',
+    'Meyoron Aghogho',
     'Young Mayor',
-    'MayR Labs',
     'YoungMayor',
     'YoungMayorDev',
+    'Software Engineer',
+    'Laravel',
+    'Next.js',
+    'React Native',
+    'Flutter',
+    'Go',
   ],
-  authors: [{ name: 'Aghogho Meyoron', url: 'https://mayrlabs.com' }],
-  creator: 'Aghogho Meyoron',
-  publisher: 'MayR Labs',
-  manifest: '/manifest.json',
+  authors: [{ name: profile.name, url: clientEnv.NEXT_PUBLIC_APP_URL }],
+  creator: profile.name,
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: clientEnv.NEXT_PUBLIC_APP_URL,
-    siteName: 'Aghogho Meyoron',
-    title: 'Aghogho Meyoron | Software Engineer',
-    description:
-      'Portfolio of Aghogho Meyoron, a seasoned full-stack software engineer specializing in Laravel, Next.js, React, and modern web development.',
+    url: '/',
+    siteName: profile.name,
+    title,
+    description: profile.notes.tagline,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Aghogho Meyoron | Software Engineer',
-    description: 'Portfolio of Aghogho Meyoron, a seasoned full-stack software engineer.',
-    creator: '@youngmayor_dev',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  twitter: { card: 'summary_large_image', creator: '@youngmayor_dev' },
+  robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: '#0e5a42' };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="font-sans antialiased" suppressHydrationWarning>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <PWAProvider />
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </ThemeProvider>
+    <html
+      lang="en"
+      className={hanken.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Sets <html data-season> before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <SiteHeader name={profile.name} />
+        {children}
+        <SiteFooter />
+        <SeasonEffects />
       </body>
     </html>
   );

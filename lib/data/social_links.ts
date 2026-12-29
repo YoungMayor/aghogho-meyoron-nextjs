@@ -3,7 +3,7 @@ import { socialIcons } from './icons';
 
 export const socialLinks: SocialLink[] = [
   {
-    platform: 'Github',
+    platform: 'GitHub',
     url: 'https://github.com/YoungMayor',
     label: '@YoungMayor',
     icon: socialIcons.Github,
@@ -19,7 +19,7 @@ export const socialLinks: SocialLink[] = [
     priority: 0,
   },
   {
-    platform: 'Linkedin',
+    platform: 'LinkedIn',
     url: 'https://linkedin.com/in/meyoron-aghogho',
     label: 'in/meyoron-aghogho',
     icon: socialIcons.Linkedin,
@@ -27,7 +27,7 @@ export const socialLinks: SocialLink[] = [
     priority: 0,
   },
   {
-    platform: 'LinkTree',
+    platform: 'Linktree',
     url: 'https://linktr.ee/YoungMayor',
     label: '@YoungMayor',
     icon: socialIcons.Linktree,
@@ -51,7 +51,7 @@ export const socialLinks: SocialLink[] = [
     priority: 0,
   },
   {
-    platform: 'Whatsapp',
+    platform: 'WhatsApp',
     url: 'https://wa.link/uujcjm',
     label: 'Whatsapp',
     icon: socialIcons.Whatsapp,

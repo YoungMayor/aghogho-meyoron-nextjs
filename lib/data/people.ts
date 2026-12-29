@@ -7,7 +7,7 @@ export const people = {
     avatar_url: cloudinaryImage.people('Tovia-Amadi_rml20q'),
     biography:
       'A dedicated digital marketing and design professional who blends creative visions with practical business insights. ',
-    profile_link: 'https://toviaamadi.com',
+    profile_link: null, // toviaamadi.com no longer resolves
   },
 
   //

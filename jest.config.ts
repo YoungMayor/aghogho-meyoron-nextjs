@@ -1,18 +1,8 @@
-import type { Config } from 'jest';
+import nextJest from 'next/jest.js';
 
-const config: Config = {
-  preset: 'ts-jest',
+export default nextJest({ dir: './' })({
   testEnvironment: 'node',
-  moduleNameMapper: {
-    '^@/lib/env/client$': '<rootDir>/__tests__/__mocks__/env.mock.ts',
-    '^@/lib/env/server$': '<rootDir>/__tests__/__mocks__/env.mock.ts',
-    '^@/(.*)$': '<rootDir>/$1',
-  },
-  transform: {
-    '^.+\\.tsx?$': 'ts-jest',
-  },
   testMatch: ['**/__tests__/**/*.test.ts'],
+  moduleNameMapper: { '^@/(.*)$': '<rootDir>/$1' },
   clearMocks: true,
-};
-
-export default config;
+});

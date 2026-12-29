@@ -93,7 +93,7 @@ export const personalStartups: Project[] = [
     demo_link: 'https://saleshouse.mayrlabs.com',
     repo_link: null,
     images: [cloudinaryImage.project('saleshouse-homepage')],
-    show: true,
+    show: false, // the demo no longer loads
     priority: 0,
   },
 ];

@@ -1,0 +1,80 @@
+/* Holidays. <html data-season> is set in <head> by lib/season.ts. */
+
+.season-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+.season-fx span {
+  position: absolute;
+  top: -6vh;
+  line-height: 1;
+  text-shadow: 0 0 6px rgb(0 0 0 / 0.25);
+  animation: season-fall linear infinite;
+  will-change: transform;
+}
+.season-fx.rise span {
+  top: auto;
+  bottom: -6vh;
+  animation-name: season-rise;
+}
+.season-fx.mono span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 500;
+}
+
+@keyframes season-fall {
+  50% {
+    transform: translate3d(var(--sway), 55vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0) rotate(360deg);
+  }
+}
+@keyframes season-rise {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: var(--o);
+  }
+  50% {
+    transform: translate3d(var(--sway), -55vh, 0);
+  }
+  100% {
+    transform: translate3d(0, -112vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .season-fx {
+    display: none;
+  }
+}
+
+.season-greeting {
+  display: none;
+}
+html[data-season]:not([data-season='default']) .season-greeting {
+  display: block;
+  min-height: 2.4rem;
+}
+
+.season-pill {
+  display: inline-flex;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+@media print {
+  .season-greeting {
+    display: none !important;
+  }
+}

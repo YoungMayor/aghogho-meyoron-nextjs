@@ -1,8 +1,11 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { type Icon } from '@/lib/types';
 import { technicalSkills } from '@/lib/data/skills';
 import { NextResponse } from 'next/server';
 
-export const dynamic = 'force-dynamic';
+/** Built with the site: the logos are fetched once and stored inside the SVG. */
+export const dynamic = 'force-static';
 
 function escapeXml(unsafe: string) {
   return unsafe.replace(/[<>&'"]/g, (c) => {
@@ -23,19 +26,17 @@ function escapeXml(unsafe: string) {
 }
 
 function iconUrl({ type, value }: Icon) {
-  if (type === 'dev') {
-    const iconName = value.split(':')[0];
-    const folder = iconName.startsWith('dot-net') ? 'dot-net' : iconName;
-    const variant = value.split(':')[1] || 'original';
-    return `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${folder}/${iconName}-${variant}.svg`;
-  } else if (type === 'simple') {
-    return `https://cdn.simpleicons.org/${value}`;
-  }
-  return null;
+  if (type === 'simple') return `https://cdn.simpleicons.org/${value}`;
+  const [name, variant = 'original'] = value.split(':');
+  return `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-${variant}.svg`;
 }
 
-async function fetchAndEncodeIcon(url: string | null): Promise<string> {
-  if (!url) return '';
+async function fetchAndEncodeIcon(icon: Icon): Promise<string> {
+  if (icon.type === 'local') {
+    const file = await readFile(join(process.cwd(), 'public', icon.value));
+    return `data:image/webp;base64,${file.toString('base64')}`;
+  }
+  const url = iconUrl(icon);
   try {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`Failed to fetch icon: ${url}`);
@@ -102,8 +103,7 @@ export async function GET() {
           const x = startX + col * (iconSize + iconGap);
           const y = catY + titleHeight + 10 + row * (iconSize + iconGap);
 
-          const iconSrc = iconUrl(icon);
-          const base64Icon = await fetchAndEncodeIcon(iconSrc);
+          const base64Icon = await fetchAndEncodeIcon(icon);
 
           return `
             <g transform="translate(${x}, ${y})">

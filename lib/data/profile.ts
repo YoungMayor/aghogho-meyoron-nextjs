@@ -3,22 +3,23 @@ import { Profile } from '@/lib/types';
 export const profile: Profile = {
   name: 'Aghogho Meyoron',
   titles: ['Software Engineer', 'Tech Mentor', 'Technical Writer'],
-  avatar_url: `https://www.gravatar.com/avatar/45771b7793feb7b6a95418eeef3748a1?s=400&d=mp`,
-  biography: `<div>I am <b class='text-primary'>Aghogho Meyoron</b>, a Software Architect focused on high-integrity systems. I bridge the gap between complex backend engineering and seamless user experience, specializing in fintech infrastructure, AI-driven automation, and developer tooling. My work is defined by architectural rigour, automated testing, and a relentless drive for system efficiency.</div>`,
+  avatar_url: '/images/aghogho-meyoron.webp',
+  biography: `<div>I am <b>Aghogho Meyoron</b>, a software engineer in Nigeria. I build things people depend on: the platform Delta State runs its signage on, a learning system for schools, and a family of apps, games and open-source tools of my own.</div>`,
   profile_link: null,
   notes: {
-    tagline: 'Architecting resilient systems and the tools that build them.',
+    tagline:
+      'I build things people depend on: a government platform, school systems, and apps and games of my own.',
     persona: 'Problem Solver, Gamer and Swimmer.',
     about:
-      'Senior Software Engineer with 6+ years of experience building and scaling fintech and business-critical web platforms. Specialised in backend architecture, secure payment systems, platform migrations, and high-performance API design using Laravel, Node.js, and modern cloud tooling. Proven track record delivering fraud prevention systems, rewards engines, internal developer tools, and AI-powered products. Also active as a technical writer and mentor, translating complex engineering concepts into practical guidance for developers.',
+      'I have been at this since 2019, mostly on the backend. In 2025 I started a computer science degree. There is still plenty to learn.',
   },
   contact: {
     email: 'youngmayor.dev@gmail.com',
-    message: 'Lets work together!',
+    message: 'If you’re building something that has to work, I’d be glad to help.',
   },
   copyright: {
-    year: '2025',
-    creator_name: 'MayR Labs',
-    creator_link: 'https://mayrlabs.com',
+    year: '2026',
+    creator_name: 'Aghogho Meyoron',
+    creator_link: '/',
   },
 };

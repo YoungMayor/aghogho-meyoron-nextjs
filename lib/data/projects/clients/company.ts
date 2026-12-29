@@ -1,12 +1,12 @@
 import { Project } from '@/lib/types';
 import { techIcons } from '../../icons';
-import { cloudinaryImage } from '@/lib/utils/helpers';
 import { segments, stackRoles } from '../constants';
 
 export const companyProjects: Project[] = [
   {
     slug: 'glover',
     name: 'Glover',
+    tagline: 'Gift cards, airtime and digital assets, traded safely.',
     description:
       'As a Senior Backend Engineer at Glover, a leading Nigerian Fintech, I played a pivotal role in optimizing and securing the platform which offers services ranging from gift card trading to crypto payments. I led the migration of the legacy codebase from Laravel v7 to v12 with zero downtime, significantly boosting system performance and maintainability. My work focused on high-impact features including a custom login security system with anomaly detection, a high-speed rewards distribution engine, and a Google OCR-powered gift card validation system utilizing encryption for data security. I also architected a comprehensive Brand Ambassador dashboard and a fraud-resistant customer reward system, directly contributing to increased user engagement and platform trust.',
     features: [
@@ -36,9 +36,9 @@ export const companyProjects: Project[] = [
     ],
     segment: [segments.fintech],
     stack_role: [stackRoles.lead, stackRoles.backend],
-    demo_link: 'https://gloverapp.co',
+    demo_link: null, // Glover has closed; gloverapp.co is now a farewell page
     repo_link: null,
-    images: [cloudinaryImage.project('glover-landing-page')],
+    images: ['/images/work/glover.webp'],
     show: true,
     priority: 99,
     is_featured: true,

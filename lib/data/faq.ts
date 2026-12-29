@@ -6,13 +6,12 @@ export interface FAQ {
 export const faqs: FAQ[] = [
   {
     question: "What's the best way to reach you?",
-    answer:
-      'Feel free to use either the contact form above or send me a direct email. I typically respond within 24-48 hours.',
+    answer: 'Send me an email or a WhatsApp message. I typically respond within 24-48 hours.',
   },
   {
     question: 'Do you take on freelance projects?',
     answer:
-      "Yes, I'm open to freelance opportunities. Please provide details about your project in the contact form, and I'll get back to you with my availability.",
+      "Yes, I'm open to freelance opportunities. Please email me the details of your project, and I'll get back to you with my availability.",
   },
   {
     question: 'Are you available for consulting?',

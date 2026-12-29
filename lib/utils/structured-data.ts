@@ -2,7 +2,10 @@ import { clientEnv } from '@/lib/env/client';
 import { profile } from '@/lib/data/profile';
 import { socialLinks } from '@/lib/data/social_links';
 import { getVisibleItems } from './data';
-import type { Project, Book } from '@/lib/types';
+import type { Book } from '@/lib/types';
+
+/** Safe to place inside a <script> tag */
+export const jsonLd = (schema: object) => JSON.stringify(schema).replace(/</g, '\\u003c');
 
 /**
  * Generate Person schema for structured data
@@ -17,7 +20,16 @@ export function generatePersonSchema() {
     jobTitle: profile.titles[0],
     description: profile.notes.about,
     url: clientEnv.NEXT_PUBLIC_APP_URL,
-    image: profile.avatar_url,
+    image: `${clientEnv.NEXT_PUBLIC_APP_URL}${profile.avatar_url}`,
+    worksFor: [
+      {
+        '@type': 'Organization',
+        name: 'Smart Signage',
+        url: 'https://smartsignage.space',
+        parentOrganization: { '@type': 'Organization', name: 'Schoolville' },
+      },
+      { '@type': 'Organization', name: 'Schoolville', url: 'https://schoolville.com' },
+    ],
     email: profile.contact.email,
     telephone: profile.contact.phone,
     sameAs: visibleSocialLinks.map((link) => link.url),
@@ -25,76 +37,14 @@ export function generatePersonSchema() {
       'Software Engineering',
       'Web Development',
       'Laravel',
-      'Next.js',
-      'React',
-      'TypeScript',
       'PHP',
-      'JavaScript',
-      'Full-Stack Development',
+      'Next.js',
+      'React Native',
+      'Flutter',
+      'Go',
+      'TypeScript',
     ],
   };
-}
-
-/**
- * Generate WebSite schema for structured data
- */
-export function generateWebsiteSchema() {
-  const baseUrl = clientEnv.NEXT_PUBLIC_APP_URL;
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: `${profile.name} Portfolio`,
-    url: baseUrl,
-    description: profile.notes.tagline,
-    author: {
-      '@type': 'Person',
-      name: profile.name,
-    },
-    inLanguage: 'en-US',
-  };
-}
-
-/**
- * Generate SoftwareApplication schema for a project
- */
-export function generateProjectSchema(project: Project) {
-  const baseUrl = clientEnv.NEXT_PUBLIC_APP_URL;
-
-  const schema: Record<string, unknown> = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: project.name,
-    description: project.description,
-    applicationCategory: 'DeveloperApplication',
-    author: {
-      '@type': 'Person',
-      name: profile.name,
-    },
-    url: project.slug ? `${baseUrl}/projects/${project.slug}` : undefined,
-  };
-
-  // Add demo URL if available
-  if (project.demo_link) {
-    schema.applicationUrl = project.demo_link;
-  }
-
-  // Add repository if available
-  if (project.repo_link) {
-    schema.codeRepository = project.repo_link;
-  }
-
-  // Add screenshot if available
-  if (project.images.length > 0) {
-    schema.screenshot = project.images[0];
-  }
-
-  // Add programming languages
-  if (project.icons.length > 0) {
-    schema.programmingLanguage = project.icons.map((icon) => icon.label);
-  }
-
-  return schema;
 }
 
 /**
@@ -147,7 +97,7 @@ export function generateBookSchema(book: Book) {
       name: profile.name,
     },
     url: `${baseUrl}/books/${book.slug}`,
-    image: book.cover_image,
+    image: `${baseUrl}${book.cover_image}`,
     genre: book.category,
     keywords: book.seo_keywords.join(', '),
     datePublished: book.published_date,

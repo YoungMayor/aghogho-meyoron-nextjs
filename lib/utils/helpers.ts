@@ -30,13 +30,12 @@ cloudinaryImage.book = (filename: string) => {
   return cloudinaryImage(filename, 'books');
 };
 
-export const gravatar = async (email: string) => {
-  const encoder = new TextEncoder();
-  const data = encoder.encode(email);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+/** 'https://www.pocketa.mlabs.ng/' to 'pocketa.mlabs.ng' */
+export const siteName = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  const hexHash = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
-
-  return `https://www.gravatar.com/avatar/${hexHash}?s=400&d=mp`;
+/** '2021 to 2026', '2026 to now', or '2020' when it began and ended in one year */
+export const formatYears = (start: string, end: string | null) => {
+  const from = start.slice(0, 4);
+  const to = end?.slice(0, 4) ?? 'now';
+  return from === to ? from : `${from} to ${to}`;
 };
