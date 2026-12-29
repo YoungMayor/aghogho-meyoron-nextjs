@@ -34,7 +34,8 @@ function iconUrl({ type, value }: Icon) {
 async function fetchAndEncodeIcon(icon: Icon): Promise<string> {
   if (icon.type === 'local') {
     const file = await readFile(join(process.cwd(), 'public', icon.value));
-    return `data:image/webp;base64,${file.toString('base64')}`;
+    const type = icon.value.endsWith('.svg') ? 'svg+xml' : 'webp';
+    return `data:image/${type};base64,${file.toString('base64')}`;
   }
   const url = iconUrl(icon);
   try {

@@ -24,13 +24,16 @@ Everything on the page comes from the objects in `lib/data`.
 | Apps and games                  | `projects/personal/mobile-apps.ts`, `games.ts`                                  |
 | Go tools, Dart and Flutter, npm | `projects/personal/go-cli.ts`, `dart-and-flutter-packages.ts`, `js-packages.ts` |
 | Jobs, education, skills, books  | `career_history.ts`, `academic_history.ts`, `skills.ts`, `books.ts`             |
-| Logos                           | `icons.ts` (devicon, simpleicons, or a file in `public/images/logos`)           |
+| Skill and brand logos           | `icons.ts` (devicon, simpleicons, or a file in `public/images/logos`)           |
+| My own logo                     | `logo.ts`                                                                       |
 
 `show: false` hides an item everywhere, and a lower `priority` comes first. `tagline` is the short line on the page; `description` is the long version in the JSON files. Pictures go in `public/images`.
 
 ## Data as files
 
-Written at build time: `/profile.json` (everything, also as `.xml` and `.yaml`), `/projects.json`, `/apps.json`, `/games.json`, `/open-source.json`, `/clients.json`, `/books.json`, `/articles.json`, `/skills.json`, `/experience.json`, `/education.json`, `/testimonials.json` and `/socials.json`.
+Written at build time: `/profile.json` (everything, also as `.xml` and `.yaml`), `/projects.json`, `/apps.json`, `/games.json`, `/open-source.json`, `/clients.json`, `/books.json`, `/articles.json`, `/skills.json`, `/experience.json`, `/education.json` and `/socials.json`.
+
+`/about.md` is the whole site as one Markdown page, for people and AI tools that prefer text. It is written in `lib/utils/about-markdown.ts`.
 
 `/embeds/skills-svg` is the skills as one SVG, for a README.
 

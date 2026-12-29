@@ -1,5 +1,6 @@
 import { BrandStamp } from '@/components/brand-stamp';
 import { Icon } from '@/components/icon';
+import { logoTile } from '@/lib/data/logo';
 import { profile } from '@/lib/data/profile';
 import { socialLinks } from '@/lib/data/social_links';
 import { getVisibleItems } from '@/lib/utils/data';
@@ -32,17 +33,10 @@ export function SiteFooter() {
         outline="rgb(255 255 255 / 0.3)"
         wordmarkClassName="font-extrabold tracking-[-0.04em]"
         mark={
-          <svg viewBox="0 0 64 64" role="presentation">
-            <rect width="64" height="64" rx="14" fill="#ffc24b" />
-            <path
-              d="M10 46 22 18l12 28M14.500 37h15M36 46V22l9 14 9-14v24"
-              fill="none"
-              stroke="#0e5a42"
-              strokeWidth="5"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
-          </svg>
+          <div
+            className="[&>svg]:size-full"
+            dangerouslySetInnerHTML={{ __html: logoTile('#ffc24b', '#0e5a42', '#fff') }}
+          />
         }
       />
     </footer>

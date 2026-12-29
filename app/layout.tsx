@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { Logo } from '@/components/logo';
 import { SeasonEffects } from '@/components/season';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
@@ -37,7 +38,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: profile.name, url: clientEnv.NEXT_PUBLIC_APP_URL }],
   creator: profile.name,
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', types: { 'text/markdown': '/about.md' } },
+  icons: '/icon.svg',
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -68,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <SiteHeader name={profile.name} />
+        <SiteHeader name={profile.name} logo={<Logo />} />
         {children}
         <SiteFooter />
         <SeasonEffects />

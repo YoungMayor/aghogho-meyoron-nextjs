@@ -22,11 +22,12 @@ const simpleicon = (value: string, label: string, mono?: boolean): Icon => ({
 });
 
 /** For logos that neither devicon nor simpleicons has */
-const localicon = (value: string, label: string): Icon => ({
+const localicon = (value: string, label: string, mono?: boolean): Icon => ({
   type: 'local',
   value: `/images/logos/${value}`,
   label,
   slug: value.replace(/\.\w+$/, ''),
+  ...(mono && { mono }),
 });
 
 export const languagesIcons = {
@@ -176,9 +177,23 @@ export const toolsIcons = {
 } as const;
 
 export const otherIcons = {
+  Claude: simpleicon('claude', 'Claude'),
+  ClaudeCode: simpleicon('claudecode', 'Claude Code'),
+  GoogleAntigravity: localicon('antigravity.svg', 'Google Antigravity'),
   GoogleGemini: simpleicon('googlegemini', 'Google Gemini'),
+  ChatGPT: localicon('openai.svg', 'ChatGPT', true),
+  GitHubCopilot: simpleicon('githubcopilot', 'GitHub Copilot', true),
+  Cursor: simpleicon('cursor', 'Cursor', true),
+  MCP: simpleicon('modelcontextprotocol', 'MCP', true),
   Markdown: devicon('markdown', 'Markdown', 'original', true),
   Paystack: localicon('paystack.webp', 'Paystack'),
+  Flutterwave: localicon('flutterwave.webp', 'Flutterwave'),
+  Monnify: localicon('monnify.webp', 'Monnify'),
+  Korapay: localicon('korapay.svg', 'Korapay'),
+  OPay: localicon('opay.svg', 'OPay'),
+  Interswitch: localicon('interswitch.svg', 'Interswitch'),
+  Fincra: localicon('fincra.webp', 'Fincra'),
+  Paddle: simpleicon('paddle', 'Paddle'),
   RestAPI: devicon('swagger', 'Rest API'),
   API: devicon('swagger', 'API'),
 } as const;

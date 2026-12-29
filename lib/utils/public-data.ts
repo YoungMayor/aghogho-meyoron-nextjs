@@ -18,7 +18,6 @@ import { jsPackages } from '@/lib/data/projects/personal/js-packages';
 import { personalApps } from '@/lib/data/projects/personal/mobile-apps';
 import { softSkills, technicalSkills } from '@/lib/data/skills';
 import { socialLinks } from '@/lib/data/social_links';
-import { testimonials } from '@/lib/data/testimonials';
 import { clientEnv } from '@/lib/env/client';
 import type { HasVisibility } from '@/lib/types';
 import { getVisibleItems, sortByPriority } from './data';
@@ -59,7 +58,6 @@ export const publicData = withFullUrls({
     projects: list(projects),
     books: list(books),
     hobbies: list(hobbies),
-    testimonials: list(testimonials),
     faq: faqs,
   },
   projects: list(projects),
@@ -77,6 +75,5 @@ export const publicData = withFullUrls({
   skills,
   experience: list(careerItems),
   education: list(academicRecords),
-  testimonials: list(testimonials),
   socials,
 });

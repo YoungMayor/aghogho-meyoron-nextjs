@@ -4,6 +4,7 @@ import { projects } from '@/lib/data/projects';
 import { books } from '@/lib/data/books';
 import { techIcons } from '@/lib/data/icons';
 import { profile } from '@/lib/data/profile';
+import { aboutMarkdown } from '@/lib/utils/about-markdown';
 import { formatYears, siteName } from '@/lib/utils/helpers';
 import { publicData } from '@/lib/utils/public-data';
 import { serializeToXML } from '@/lib/utils/serializers';
@@ -51,6 +52,24 @@ describe('public JSON files', () => {
 
   it('escapes text in the XML version', () => {
     expect(serializeToXML({ name: 'A & <b>' })).toContain('A &amp; &lt;b&gt;');
+  });
+});
+
+describe('/about.md', () => {
+  const page = aboutMarkdown();
+
+  it('has every visible project, once', () => {
+    const lines = page.split('\n').filter((line) => line.startsWith('- **'));
+    for (const { name } of visible) {
+      const found = lines.filter(
+        (l) => l.startsWith(`- **[${name}]`) || l.startsWith(`- **${name}**`)
+      );
+      expect([name, found.length]).toEqual([name, 1]);
+    }
+  });
+
+  it('has no gaps where data was missing', () => {
+    expect(page).not.toMatch(/undefined|null|\[object|\n## [^\n]+\n\n(## |$)/);
   });
 });
 

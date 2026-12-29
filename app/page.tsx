@@ -8,7 +8,6 @@ import { academicRecords } from '@/lib/data/academic_history';
 import { books } from '@/lib/data/books';
 import { careerItems } from '@/lib/data/career_history';
 import { techIcons } from '@/lib/data/icons';
-import { people } from '@/lib/data/people';
 import { profile } from '@/lib/data/profile';
 import { companyProjects } from '@/lib/data/projects/clients/company';
 import { clientPortfolios } from '@/lib/data/projects/clients/portfolios';
@@ -42,22 +41,6 @@ const terminal = goTools.filter((tool) => tool.images.length === 0);
 const npmPackages = getVisibleItems(jsPackages);
 const clients = getVisibleAndSorted(clientPortfolios);
 const [book] = getVisibleAndSorted(books);
-
-/** Short extracts from lib/data/testimonials.ts, in the person's own words. */
-const quotes = [
-  {
-    person: people.biodun,
-    text: 'Young Mayor is one of the surviving defenders of PHP on earth. He is a professional and he delivers a job well done',
-  },
-  {
-    person: people.iyiola,
-    text: 'I have worked on several projects with him and I can say he has proven more than competent to deliver excellent results all within reasonable time.',
-  },
-  {
-    person: people.tovyss,
-    text: 'Beyond his tech brilliance, he is sharp witted, supportive, dedicated, innovative, and consistently delivers high quality work.',
-  },
-];
 
 /** The page shows a few highlights. The printed résumé has room for all the duties of recent jobs. */
 const printsDuties = (job: CareerItem) =>
@@ -558,20 +541,6 @@ export default function Home() {
                     ))}
                 </ul>
               </div>
-            </div>
-            <div className="quotes screen-only">
-              {quotes.map(({ person, text }) => (
-                <figure key={person.name}>
-                  <blockquote>“{text}”</blockquote>
-                  <figcaption>
-                    <Image src={person.avatar_url} width={52} height={52} alt="" />
-                    <span>
-                      <b>{person.name}</b>
-                      {person.titles[0].replace(' | ', ' and ').replace(' - ', ', ')}
-                    </span>
-                  </figcaption>
-                </figure>
-              ))}
             </div>
           </div>
         </section>
